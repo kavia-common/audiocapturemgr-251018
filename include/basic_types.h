@@ -21,6 +21,7 @@
 
 #include <stdio.h>
 //#define ENABLE_DEBUG 1
+#undef  LOG  // CID 282851 : Parse warning (PW.BAD_MACRO_REDEF)
 #define LOG(level, text, ...) do {\
     printf("%s[%d] - %s: " text, __FUNCTION__, __LINE__, level, ##__VA_ARGS__);}while(0);
 

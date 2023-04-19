@@ -16,6 +16,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
 */
+#ifndef _GNU_SOURCE // CID 95868 : Parse warning (PW.BAD_MACRO_REDEF)
+#define _GNU_SOURCE
+#endif
 #include "ip_out.h"
 #include <signal.h>
 #include <sys/types.h>
@@ -24,7 +27,6 @@
 #include <stdio.h>
 #include <errno.h>
 
-#define _GNU_SOURCE
 #include <fcntl.h>
 #include <unistd.h>
 #include "safec_lib.h"

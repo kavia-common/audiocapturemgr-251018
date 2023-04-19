@@ -32,8 +32,8 @@ static void connected_callback(void * data)
 	ptr->send_clip_via_socket();
 }
 
-music_id_client::music_id_client(q_mgr * manager, preferred_delivery_method_t mode) : audio_capture_client(manager), m_worker_thread_alive(true), m_total_size(0), 
-	m_queue_upper_limit_bytes(0), m_request_counter(0), m_enable_wav_header_output(false), m_convert_output(false), m_delivery_method(mode), m_sock_path(SOCKET_PATH + get_suffix(ticker++))
+music_id_client::music_id_client(q_mgr * manager, preferred_delivery_method_t mode) : audio_capture_client(manager), m_worker_thread_alive(true), m_total_size(0),
+	m_queue_upper_limit_bytes(0), m_request_counter(0), m_enable_wav_header_output(false), m_convert_output(false), m_delivery_method(mode), m_sock_path(SOCKET_PATH + get_suffix(ticker++)), m_sock_adaptor(nullptr) // CID:87243 : Uninitialized pointer field (UNINIT_CTOR)
 {
 	DEBUG("Creating instance.\n");
 	set_precapture_duration(DEFAULT_PRECAPTURE_DURATION_SEC);
@@ -43,7 +43,6 @@ music_id_client::music_id_client(q_mgr * manager, preferred_delivery_method_t mo
 	if(SOCKET_OUTPUT == m_delivery_method)
 	{
 		INFO("Socket delivery selected for audio clip.\n");
-		m_sock_adaptor  = nullptr;  //CID:87243 - Intialize a nullptr
 		m_sock_adaptor = new socket_adaptor();
 		m_sock_adaptor->start_listening(m_sock_path);
 		m_sock_adaptor->register_data_ready_callback(connected_callback, this);

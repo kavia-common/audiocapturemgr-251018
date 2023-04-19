@@ -16,6 +16,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
 */
+#ifndef _GNU_SOURCE // CID 95094 : Parse warning (PW.BAD_MACRO_REDEF)
+#define _GNU_SOURCE
+#endif
 #include "socket_adaptor.h"
 #include "basic_types.h"
 #include <signal.h>
@@ -26,7 +29,6 @@
 #include <errno.h>
 #include "safec_lib.h"
 
-#define _GNU_SOURCE
 #include <fcntl.h>
 #include <unistd.h>
 
@@ -36,7 +38,7 @@ static const unsigned int MAX_CONNECTIONS = 1;
 
 static bool g_one_time_init_complete = false;
 
-socket_adaptor::socket_adaptor() : m_listen_fd(-1), m_write_fd(-1), m_num_connections(0), m_callback(nullptr)
+socket_adaptor::socket_adaptor() : m_listen_fd(-1), m_write_fd(-1), m_num_connections(0), m_callback(nullptr), m_callback_data(nullptr) // CID 80575 : Uninitialized pointer field (UNINIT_CTOR)
 {
 	INFO("Enter\n")
 	if(!g_one_time_init_complete)
@@ -47,7 +49,6 @@ socket_adaptor::socket_adaptor() : m_listen_fd(-1), m_write_fd(-1), m_num_connec
 		sig_settings.sa_flags = 0;  //CID:81611 - Initialize uninit
 		sigemptyset(&sig_settings.sa_mask); //CID:81611 - Initialize uninit
 		sigaction(SIGPIPE, &sig_settings, NULL);
-        m_callback_data = nullptr ; //CID:80575 - Intialize a nullptr
 		g_one_time_init_complete = true;
 	}
 	REPORT_IF_UNEQUAL(0, pipe2(m_control_pipe, O_NONBLOCK));
